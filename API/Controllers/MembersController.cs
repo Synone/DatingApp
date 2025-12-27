@@ -12,14 +12,6 @@ namespace API.Controllers
     public class MembersController(AppDbContext dbContext) : ControllerBase
     {
         [HttpGet]
-        [Route("health")]
-        public ActionResult<string> GetHealth()
-        {
-            return Ok("Healthy upstream");
-        }
-
-
-        [HttpGet]
         public async Task<ActionResult<IReadOnlyList<AppUser>>> GetAll()
         {
             var members = await dbContext.Users.ToListAsync();

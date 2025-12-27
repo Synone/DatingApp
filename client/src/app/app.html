@@ -1,0 +1,8 @@
+<h3 class="text-3xl text-red-500">{{title()}}</h3>
+
+<ul>
+    @for (item of members(); track $index) {
+    <li>{{item.displayName}}</li>
+    }
+</ul>
+<button class="btn btn-success">Success</button>
