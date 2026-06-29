@@ -18,6 +18,7 @@ builder.Services.AddCors(options =>
         policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200", "https://localhost:4200");
     });
 });
+//builder.Services.AddScoped<IUserRepository, UserRepository>();
 var app = builder.Build();
 app.MapHealthChecks("/health");
 // Configure the HTTP request pipeline.

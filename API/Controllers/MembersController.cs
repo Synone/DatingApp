@@ -7,9 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers
 {
-    [Route("api/[controller]")] //localhost:5001/api/members
-    [ApiController]
-    public class MembersController(AppDbContext dbContext) : ControllerBase
+    public class MembersController(AppDbContext dbContext) : BaseApiController
     {
         [HttpGet]
         public async Task<ActionResult<IReadOnlyList<AppUser>>> GetAll()
@@ -18,7 +16,7 @@ namespace API.Controllers
             return members;
         }
 
-        [HttpGet("id")]
+        [HttpGet("{id}")]
         public async Task<ActionResult<AppUser>> GetMemberById(string id)
         {
             var member = await dbContext.Users.FirstOrDefaultAsync(item => item.Id == id);
